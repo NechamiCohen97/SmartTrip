@@ -480,7 +480,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
 /* Final UI polish */
 .stTextArea [data-baseweb="textarea"],
 .stTextInput [data-baseweb="input"] {
-    overflow: hidden;
+    overflow: visible;
     box-shadow: none;
     border: 1px solid var(--border);
 }
@@ -502,10 +502,10 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
 }
 [class*="st-key-day_"] [data-testid="stVerticalBlock"],
 [data-testid="stVerticalBlock"][class*="st-key-day_"] {
-    gap: 0.35rem;
+    gap: 0.85rem;
 }
-.activity-row { padding: 3px 0; }
-.activity-divider { margin: 2px 0 !important; }
+.activity-row { padding: 6px 0; }
+.activity-divider { margin: 5px 0 !important; }
 .day-cost { box-sizing: border-box; width: 100%; padding: 7px 10px; }
 .metric-card { padding: 8px 8px; }
 .metric-label { margin-top: 2px; }
@@ -520,3 +520,6 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
     background-color: var(--primary) !important;
     border-color: var(--primary) !important;
 }
+
+[data-testid="stHeading"] a { display: none !important; }
+.stTextArea [data-baseweb="textarea"] textarea { border-radius: 10px; }
