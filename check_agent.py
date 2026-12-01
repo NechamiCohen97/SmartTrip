@@ -190,7 +190,7 @@ assert route_after_validation({
 assert route_after_validation({
     "status": "valid_proposal",
     "retry_count": 0
-}) == "end"
+}) == "approval"
 
 print("TEST 5 PASSED - Retry limit")
 
@@ -220,6 +220,12 @@ print("Retry count:", result.get("retry_count", 0))
 print("Errors:", result.get("validation_errors", []))
 
 assert result["status"] == "valid_proposal", result
+assert graph.get_state(config).next == (
+    "human_approval",
+)
+
+assert result.get("__interrupt__")
+
 
 assert result["current_itinerary"] == (
     itinerary.model_dump()

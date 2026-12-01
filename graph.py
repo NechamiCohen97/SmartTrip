@@ -7,7 +7,9 @@ from nodes import (
     analyze_change,
     find_alternatives,
     propose_changes,
-    validate_proposal
+    validate_proposal,
+    human_approval,
+    apply_changes
 )
 
 
@@ -57,13 +59,28 @@ def route_after_analysis(
 
 def route_after_validation(
     state: AgentState
-) -> Literal["retry", "end"]:
+) -> Literal["approval", "retry", "end"]:
 
     if state["status"] == "valid_proposal":
-        return "end"
+        return "approval"
 
     if state.get("retry_count", 0) <= MAX_RETRIES:
         return "retry"
+
+    return "end"
+
+
+def route_after_approval(
+    state: AgentState
+) -> Literal["apply", "revise", "end"]:
+
+    decision = state.get("human_decision")
+
+    if decision == "approve":
+        return "apply"
+
+    if decision == "revise":
+        return "revise"
 
     return "end"
 
@@ -98,6 +115,16 @@ def build_graph():
         validate_proposal
     )
 
+    builder.add_node(
+        "human_approval",
+        human_approval
+    )
+
+    builder.add_node(
+        "apply_changes",
+        apply_changes
+    )
+
     # Entry point
 
     builder.add_edge(
@@ -105,7 +132,7 @@ def build_graph():
         "analyze_change"
     )
 
-    # Conditional edge after analysis
+    # Analysis routing
 
     builder.add_conditional_edges(
         "analyze_change",
@@ -128,15 +155,33 @@ def build_graph():
         "validate_proposal"
     )
 
-    # Validation and retry loop
+    # Validation routing
 
     builder.add_conditional_edges(
         "validate_proposal",
         route_after_validation,
         {
+            "approval": "human_approval",
             "retry": "propose_changes",
             "end": END
         }
+    )
+
+    # Human approval routing
+
+    builder.add_conditional_edges(
+        "human_approval",
+        route_after_approval,
+        {
+            "apply": "apply_changes",
+            "revise": "propose_changes",
+            "end": END
+        }
+    )
+
+    builder.add_edge(
+        "apply_changes",
+        END
     )
 
     # State persistence

@@ -4,6 +4,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
+from langgraph.types import interrupt
+
 from models import (
     Activity,
     Attraction,
@@ -559,4 +561,80 @@ def validate_proposal(state: dict) -> dict:
             if result.is_valid
             else "invalid_proposal"
         )
+    }
+
+
+# =========================
+# Node 5: Human approval
+# =========================
+
+def human_approval(state: dict) -> dict:
+
+    response = interrupt({
+        "message": "האם לאשר את המסלול המוצע?",
+        "current_itinerary": state["current_itinerary"],
+        "proposed_itinerary": state["proposed_itinerary"],
+        "explanation": state["proposal"]["explanation"],
+        "warnings": state.get("validation_warnings", []),
+        "options": ["approve", "reject", "revise"]
+    })
+
+    decision = response.get("decision")
+
+    if decision == "approve":
+
+        return {
+            "human_decision": "approve",
+            "status": "approved"
+        }
+
+    if decision == "revise":
+
+        return {
+            "human_decision": "revise",
+            "user_feedback": response.get("feedback", ""),
+            "retry_count": 0,
+            "validation_errors": [],
+            "status": "revision_requested"
+        }
+
+    return {
+        "human_decision": "reject",
+        "status": "rejected"
+    }
+
+
+# =========================
+# Node 6: Apply changes
+# =========================
+
+def apply_changes(state: dict) -> dict:
+
+    if state.get("human_decision") != "approve":
+        raise ValueError("נדרש אישור המשתמש.")
+
+    if state.get("status") != "approved":
+        raise ValueError("ההצעה לא אושרה.")
+
+    itinerary = Itinerary.model_validate(
+        state["proposed_itinerary"]
+    )
+
+    analysis = ChangeAnalysis.model_validate(
+        state["change_analysis"]
+    )
+
+    if analysis.new_daily_budget is not None:
+        itinerary.constraints.daily_budget = (
+            analysis.new_daily_budget
+        )
+
+    if analysis.new_total_budget is not None:
+        itinerary.constraints.total_budget = (
+            analysis.new_total_budget
+        )
+
+    return {
+        "current_itinerary": itinerary.model_dump(),
+        "status": "applied"
     }
