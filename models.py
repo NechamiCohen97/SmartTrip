@@ -82,3 +82,58 @@ class Attraction(BaseModel):
     closing_time: str
     effort_level: Literal["low", "medium", "high"]
     tags: list[str] = Field(default_factory=list)
+
+
+    # Analysis of an unexpected change
+class ChangeAnalysis(BaseModel):
+    change_types: list[
+        Literal[
+            "weather",
+            "closure",
+            "delay",
+            "fatigue",
+            "budget"
+        ]
+    ]
+
+    target_day: int | None = Field(default=None, ge=1)
+    affected_activity_ids: list[str] = Field(default_factory=list)
+    closed_activity_ids: list[str] = Field(default_factory=list)
+
+    requires_indoor: bool = False
+    delay_minutes: int | None = Field(default=None, ge=0)
+    max_effort_level: Literal["low", "medium", "high"] | None = None
+
+    new_daily_budget: float | None = Field(default=None, ge=0)
+    new_total_budget: float | None = Field(default=None, ge=0)
+
+    summary: str
+    missing_information: list[str] = Field(default_factory=list)
+
+
+# Proposed modification to an existing activity
+class ActivityChange(BaseModel):
+    activity_id: str
+    action: Literal["replace", "reschedule", "remove"]
+
+    replacement_attraction_id: str | None = None
+    new_start_time: str | None = None
+
+    reason: str
+
+
+# Proposed changes for the affected day
+class AdaptationProposal(BaseModel):
+    target_day: int = Field(ge=1)
+    changes: list[ActivityChange]
+    explanation: str
+
+
+# Result of deterministic validation
+class ValidationResult(BaseModel):
+    errors: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+    @property
+    def is_valid(self) -> bool:
+        return len(self.errors) == 0
