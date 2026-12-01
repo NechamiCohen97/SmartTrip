@@ -392,16 +392,16 @@ def activity_html(activity: Activity):
             "wallet",
             format_cost(activity.cost),
             ltr=activity.cost is not None
-        ),
-        icon_label(
-            {
-                "indoor": "home",
-                "outdoor": "tree",
-                "unknown": "activity"
-            }[activity.activity_type],
-            format_activity_type(activity)
         )
     ]
+
+    if activity.activity_type != "unknown":
+        details.append(
+            icon_label(
+                "home" if activity.activity_type == "indoor" else "tree",
+                format_activity_type(activity)
+            )
+        )
 
     if activity.location:
 
