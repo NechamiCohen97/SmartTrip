@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # SmartTrip – סוכן להתאמת מסלול טיול
 
 ## מטרת הפרויקט
@@ -36,6 +38,10 @@ Python, LangGraph, LangSmith, OpenAI (gpt-4o-mini), Pydantic, Streamlit.
 
 יש להתקין Python ולשכפל את המאגר:
 
+</div>
+
+<div dir="ltr">
+
 ```cmd
 git clone https://github.com/NechamiCohen97/SmartTrip.git
 cd SmartTrip
@@ -44,7 +50,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+</div>
+
+<div dir="rtl">
+
 יש ליצור קובץ .env בתיקייה הראשית עם מפתחות אישיים:
+
+</div>
+
+<div dir="ltr">
 
 ```dotenv
 OPENAI_API_KEY=your_openai_key
@@ -53,11 +67,23 @@ LANGSMITH_TRACING=true
 LANGSMITH_PROJECT=SmartTrip
 ```
 
+</div>
+
+<div dir="rtl">
+
 אין להעלות מפתחות אמיתיים לגיטהאב. פקודת ההפעלה (ב-CMD של Windows):
+
+</div>
+
+<div dir="ltr">
 
 ```cmd
 streamlit run app.py
 ```
+
+</div>
+
+<div dir="rtl">
 
 ## הערכה אוטומטית ב-LangSmith
 
@@ -71,10 +97,18 @@ streamlit run app.py
 - preservation – שימור חלקי המסלול שאינם מיועדים לשינוי.
 - valid_outcome – תקינות התוצאה הכוללת, לרבות עצירה בטוחה במקרה הצפוי.
 
+</div>
+
+<div dir="ltr">
+
 ```cmd
 python evaluation.py --check
 python evaluation.py --experiment improved
 ```
+
+</div>
+
+<div dir="rtl">
 
 האפשרות baseline משמשת לתווית ניסוי, ואינה מחזירה את הקוד לגרסה המקורית. לשחזור מדויק של גרסת הבסיס יש להשתמש בקומיט ee664c637b1c6c276fb00eadaf24289e5484a6bc בסביבת עבודה נפרדת.
 
@@ -131,3 +165,5 @@ python evaluation.py --experiment improved
 - שמירת מצב הגרף היא בזיכרון, לא אחסון קבוע.
 - לא כל תרחיש אפשרי נפתר בהצלחה. בין המגבלות שנותרו: בחירת חלופות בתקציב, התאמה גאוגרפית ומניעת כפילויות, והפיכת משוב חופשי לאילוצים מובנים.
 - ההערכה אינה בודקת את כל ממשק המשתמש או את איכות פירוש המסלול הטקסטואלי.
+
+</div>
