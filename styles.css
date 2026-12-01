@@ -1,0 +1,478 @@
+:root {
+    --primary: #397E9D;
+    --primary-dark: #254E63;
+    --sky: #A8D5E5;
+    --sand: #DFC49C;
+    --background: #F0F7FA;
+    --surface: #FFFFFF;
+    --text: #254E63;
+    --muted: #647C89;
+    --border: #D9E9EF;
+    --success: #38845D;
+    --font: "Heebo", Arial, sans-serif;
+}
+
+/* General layout */
+
+.stApp {
+    background-color: var(--background);
+    color: var(--text);
+    direction: rtl;
+    font-family: var(--font);
+}
+
+.stApp input,
+.stApp textarea,
+.stApp button,
+.stApp p,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp li {
+    font-family: var(--font);
+}
+
+[data-testid="stHeader"] {
+    background: var(--background);
+}
+
+.block-container {
+    max-width: 850px;
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+}
+
+[data-testid="stMarkdownContainer"],
+[data-testid="stWidgetLabel"],
+[data-testid="stCaptionContainer"] {
+    direction: rtl;
+    text-align: right;
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary-dark);
+    text-align: right;
+    font-weight: 700;
+}
+
+/* Header */
+
+.smarttrip-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--primary);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+
+.smarttrip-header h1 {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 0;
+    margin: 0;
+}
+
+.smarttrip-header p {
+    color: #E2F3FA;
+    font-size: 15px;
+    text-align: right;
+    margin: 4px 0 0;
+}
+
+.header-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+/* Containers */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlock"][style*="border: 1px"],
+[data-testid="stForm"] {
+    background-color: var(--surface);
+    border-color: var(--border);
+    border-radius: 14px;
+}
+
+[class*="st-key-day_"] {
+    background-color: var(--surface);
+    border-radius: 14px;
+}
+
+[data-testid="stExpander"] details {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Icons */
+
+.line-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.icon-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Day headings */
+
+.day-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #E5F1F7;
+    color: var(--primary-dark);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Activities */
+
+.activity-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.activity-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E5F1F7;
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-name {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.activity-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.activity-completed {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.activity-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 6px 0;
+}
+
+.day-cost {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--background);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.day-cost strong {
+    font-weight: 700;
+}
+
+/* Time and currency direction */
+
+.ltr-value {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+/* Checkboxes */
+
+[data-testid="stCheckbox"] label {
+    direction: rtl;
+    font-size: 13px;
+}
+
+[data-testid="stCheckbox"]
+[data-baseweb="checkbox"] > div:first-child {
+    border-radius: 5px;
+    border-color: var(--primary);
+}
+
+[data-testid="stCheckbox"]
+[data-baseweb="checkbox"]:has(input:checked)
+> div:first-child {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Text inputs */
+
+.stTextArea textarea,
+.stTextInput input {
+    direction: rtl;
+    text-align: right;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.stTextArea [data-baseweb="textarea"],
+.stTextInput [data-baseweb="input"] {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.stTextArea [data-baseweb="textarea"]:focus-within,
+.stTextInput [data-baseweb="input"]:focus-within {
+    border-color: var(--primary);
+}
+
+/* Buttons */
+
+.stButton button,
+.stFormSubmitButton button {
+    border-radius: 10px;
+    font-weight: 700;
+    min-height: 44px;
+    transition: background-color 0.15s ease;
+}
+
+.stButton button p,
+.stFormSubmitButton button p {
+    font-weight: 700;
+}
+
+button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background-color: var(--sand);
+    color: #59462E;
+    border: 1px solid var(--sand);
+}
+
+button[kind="primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    background-color: #D2B487;
+    color: #59462E;
+    border-color: #D2B487;
+}
+
+button[kind="secondary"],
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-secondaryFormSubmit"] {
+    background-color: var(--surface);
+    color: var(--primary-dark);
+    border: 1px solid var(--border);
+}
+
+button[kind="secondary"]:hover,
+button[data-testid="stBaseButton-secondary"]:hover,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+    background-color: #E5F1F7;
+    color: var(--primary-dark);
+    border-color: var(--primary);
+}
+
+/* Trip summary */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 6px 0;
+}
+
+.metric-card,
+[data-testid="stMetric"] {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.metric-value {
+    color: var(--primary-dark);
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.metric-card .line-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* Progress bar */
+
+.progress-section {
+    margin: 12px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background-color: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Proposal comparison */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.comparison-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.original-activity {
+    background-color: #F5F6F7;
+    border: 1px solid #E0E4E7;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.proposed-activity {
+    background-color: #E5F1F7;
+    border: 1px solid #C6E1EC;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.change-reason {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 8px 0 14px;
+}
+
+/* Footer */
+
+.smarttrip-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px 0 8px;
+    direction: ltr;
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+    .block-container {
+        padding: 3rem 1rem 1rem;
+    }
+
+    .smarttrip-header {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .smarttrip-header h1 {
+        font-size: 27px;
+    }
+
+    .smarttrip-header p {
+        font-size: 13px;
+    }
+
+    .header-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .metrics-grid {
+        gap: 6px;
+    }
+
+    .metric-card {
+        padding: 10px 5px;
+    }
+
+    .metric-value {
+        font-size: 20px;
+    }
+
+    .metric-label {
+        font-size: 12px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-details {
+        gap: 5px 10px;
+        font-size: 12px;
+    }
+}

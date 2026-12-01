@@ -140,7 +140,8 @@ def parse_itinerary(
 
     structured_model = model.with_structured_output(
         ExtractedItinerary,
-        method="function_calling",
+        method="json_schema",
+        strict=False,
     )
 
     user_input = (
