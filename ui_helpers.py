@@ -210,7 +210,13 @@ def format_time(activity: Activity):
         return f"עד {activity.end_time}"
 
     if activity.part_of_day:
-        return activity.part_of_day
+        return {
+            "morning": "בוקר",
+            "noon": "צהריים",
+            "afternoon": "אחר הצהריים",
+            "evening": "ערב",
+            "night": "לילה"
+        }.get(activity.part_of_day.lower(), activity.part_of_day)
 
     return "ללא שעה מוגדרת"
 
