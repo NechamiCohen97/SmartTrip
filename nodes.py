@@ -198,6 +198,27 @@ def analyze_change(state: dict) -> dict:
     ):
         missing.append("מהו התקציב המעודכן?")
 
+    # A budget-only request may leave activity selection to the agent.
+    # If no specific activities were identified, allow unfinished
+    # activities on the affected day to be considered for replacement.
+    # Keep explicit activity selections and mixed-change scopes intact.
+    if (
+        target_day is not None
+        and not missing
+        and set(analysis.change_types) == {"budget"}
+        and not analysis.affected_activity_ids
+        and not analysis.closed_activity_ids
+        and (
+            analysis.new_daily_budget is not None
+            or analysis.new_total_budget is not None
+        )
+    ):
+        analysis.affected_activity_ids = [
+            activity.id
+            for activity in target_day.activities
+            if not activity.completed
+        ]
+
     if "weather" in analysis.change_types:
         analysis.requires_indoor = True
 
