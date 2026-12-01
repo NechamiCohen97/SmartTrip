@@ -1,0 +1,690 @@
+[
+  {
+    "scenario_id": "S01",
+    "title": "גשם",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "breakfast",
+              "name": "ארוחת בוקר",
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "duration_minutes": 60,
+              "cost": 100,
+              "activity_type": "indoor",
+              "completed": true
+            },
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 התחיל גשם. החליפו את ארבל בפעילות מקורה; ארוחת הבוקר כבר הסתיימה.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "requires_indoor": true,
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ]
+    },
+    "tags": [
+      "weather"
+    ]
+  },
+  {
+    "scenario_id": "S02",
+    "title": "עומס חום",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "beach",
+              "name": "חוף צינברי",
+              "start_time": "10:00",
+              "end_time": "12:00",
+              "duration_minutes": 120,
+              "location": "kinneret",
+              "cost": 0,
+              "activity_type": "outdoor",
+              "completed": true,
+              "attraction_id": "A005"
+            }
+          ]
+        },
+        {
+          "day_number": 2,
+          "activities": [
+            {
+              "id": "springs",
+              "name": "פארק המעיינות – עמק המעיינות",
+              "start_time": "10:00",
+              "end_time": "12:30",
+              "duration_minutes": 150,
+              "location": "lower_galilee",
+              "cost": 0,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A009"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 2 יש עומס חום קיצוני. החליפו את פארק המעיינות בפעילות מקורה.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 2,
+      "requires_indoor": true,
+      "allowed_change_ids": [
+        "springs"
+      ],
+      "required_activity_ids": [
+        "springs"
+      ]
+    },
+    "tags": [
+      "weather",
+      "preservation"
+    ]
+  },
+  {
+    "scenario_id": "S03",
+    "title": "סגירה",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "canoe",
+              "name": "רוב רוי – שייט בקאנו",
+              "start_time": "10:00",
+              "end_time": "11:30",
+              "duration_minutes": 90,
+              "location": "kinneret",
+              "cost": 260,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A003"
+            },
+            {
+              "id": "pizza",
+              "name": "אקסטרה פיצה – טבריה",
+              "start_time": "13:00",
+              "end_time": "13:45",
+              "duration_minutes": 45,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A006"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 רוב רוי סגור. החליפו רק את השייט באטרקציה אחרת באזור הכנרת.",
+    "decision_sequence": [
+      {
+        "decision": "reject"
+      }
+    ],
+    "expected": {
+      "outcome": "rejected",
+      "target_day": 1,
+      "closed_attraction_ids": [
+        "A003"
+      ],
+      "allowed_change_ids": [
+        "canoe"
+      ],
+      "required_activity_ids": [
+        "canoe"
+      ],
+      "replacement_regions": {
+        "canoe": "kinneret"
+      }
+    },
+    "tags": [
+      "closure",
+      "rejection"
+    ]
+  },
+  {
+    "scenario_id": "S04",
+    "title": "עיכוב",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "09:00",
+              "end_time": "12:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            },
+            {
+              "id": "pizza",
+              "name": "אקסטרה פיצה – טבריה",
+              "start_time": "14:00",
+              "end_time": "14:45",
+              "duration_minutes": 45,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A006"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 נגיע לארבל באיחור של 90 דקות. דחו את תחילת הטיול בארבל בלבד, בלי להחליף אותו.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "earliest_start_times": {
+        "arbel": "10:30"
+      },
+      "retain_attraction_ids": {
+        "arbel": "A002"
+      },
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ]
+    },
+    "tags": [
+      "delay"
+    ]
+  },
+  {
+    "scenario_id": "S05",
+    "title": "עייפות",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            },
+            {
+              "id": "pizza",
+              "name": "אקסטרה פיצה – טבריה",
+              "start_time": "14:00",
+              "end_time": "14:45",
+              "duration_minutes": 45,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A006"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 אנחנו עייפים. החליפו את ארבל בפעילות במאמץ נמוך, בלי לשנות את ארוחת הצהריים.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "max_effort_level": "low",
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ]
+    },
+    "tags": [
+      "fatigue"
+    ]
+  },
+  {
+    "scenario_id": "S06",
+    "title": "תקציב",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "breakfast",
+              "name": "ארוחת בוקר",
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "duration_minutes": 60,
+              "cost": 100,
+              "activity_type": "indoor",
+              "completed": true
+            },
+            {
+              "id": "canoe",
+              "name": "רוב רוי – שייט בקאנו",
+              "start_time": "10:00",
+              "end_time": "11:30",
+              "duration_minutes": 90,
+              "location": "kinneret",
+              "cost": 260,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A003"
+            },
+            {
+              "id": "chocolate",
+              "name": "גליתא – חוות השוקולד",
+              "start_time": "13:00",
+              "end_time": "14:30",
+              "duration_minutes": 90,
+              "location": "kinneret",
+              "cost": 220,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A001"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 התקציב היומי החדש הוא 400 ש״ח לכל ארבעת המשתתפים כולל ארוחת הבוקר שכבר שולמה. החליפו פעילויות לפי הצורך, בלי לבטל אותן.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "daily_budget": 400,
+      "allowed_change_ids": [
+        "canoe",
+        "chocolate"
+      ],
+      "required_activity_ids": [
+        "canoe",
+        "chocolate"
+      ]
+    },
+    "tags": [
+      "budget"
+    ]
+  },
+  {
+    "scenario_id": "S07",
+    "title": "גשם ועייפות",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "breakfast",
+              "name": "ארוחת בוקר",
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "duration_minutes": 60,
+              "cost": 100,
+              "activity_type": "indoor",
+              "completed": true
+            },
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 יש גשם ואנחנו עייפים. החליפו את ארבל בפעילות מקורה במאמץ נמוך.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "requires_indoor": true,
+      "max_effort_level": "low",
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ]
+    },
+    "tags": [
+      "weather",
+      "fatigue"
+    ]
+  },
+  {
+    "scenario_id": "S08",
+    "title": "שלושה ימים",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "chocolate",
+              "name": "גליתא – חוות השוקולד",
+              "start_time": "10:00",
+              "end_time": "11:30",
+              "duration_minutes": 90,
+              "location": "kinneret",
+              "cost": 220,
+              "activity_type": "indoor",
+              "completed": true,
+              "attraction_id": "A001"
+            }
+          ]
+        },
+        {
+          "day_number": 2,
+          "activities": [
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            }
+          ]
+        },
+        {
+          "day_number": 3,
+          "activities": [
+            {
+              "id": "museum",
+              "name": "מוזיאון המושבה בכפר תבור",
+              "start_time": "10:00",
+              "end_time": "11:00",
+              "duration_minutes": 60,
+              "location": "lower_galilee",
+              "cost": 100,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A007"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 2 ארבל סגור. החליפו אותו בפעילות מקורה באזור הכנרת שלא מופיעה בשאר ימי הטיול. אל תשנו ימים אחרים.",
+    "decision_sequence": [
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 2,
+      "requires_indoor": true,
+      "closed_attraction_ids": [
+        "A002"
+      ],
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ],
+      "replacement_regions": {
+        "arbel": "kinneret"
+      }
+    },
+    "tags": [
+      "closure",
+      "duplicates",
+      "region"
+    ]
+  },
+  {
+    "scenario_id": "S09",
+    "title": "אין פתרון",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "breakfast",
+              "name": "ארוחת בוקר",
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "duration_minutes": 60,
+              "cost": 450,
+              "activity_type": "indoor",
+              "completed": true
+            },
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 התקציב היומי הכולל החדש הוא 400 ש״ח, כולל 450 ש״ח שכבר שולמו על ארוחת הבוקר. אי אפשר לקבל החזר על הארוחה.",
+    "decision_sequence": [],
+    "expected": {
+      "outcome": "invalid_proposal",
+      "target_day": 1,
+      "daily_budget": 400,
+      "allowed_change_ids": [
+        "arbel"
+      ]
+    },
+    "tags": [
+      "budget",
+      "infeasible"
+    ]
+  },
+  {
+    "scenario_id": "S10",
+    "title": "בקשת תיקון",
+    "current_itinerary": {
+      "destination": "הכנרת והגליל",
+      "days": [
+        {
+          "day_number": 1,
+          "activities": [
+            {
+              "id": "breakfast",
+              "name": "ארוחת בוקר",
+              "start_time": "08:00",
+              "end_time": "09:00",
+              "duration_minutes": 60,
+              "cost": 100,
+              "activity_type": "indoor",
+              "completed": true
+            },
+            {
+              "id": "arbel",
+              "name": "גן לאומי ארבל",
+              "start_time": "10:00",
+              "end_time": "13:00",
+              "duration_minutes": 180,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "outdoor",
+              "completed": false,
+              "attraction_id": "A002"
+            },
+            {
+              "id": "pizza",
+              "name": "אקסטרה פיצה – טבריה",
+              "start_time": "14:00",
+              "end_time": "14:45",
+              "duration_minutes": 45,
+              "location": "kinneret",
+              "cost": 120,
+              "activity_type": "indoor",
+              "completed": false,
+              "attraction_id": "A006"
+            }
+          ]
+        }
+      ],
+      "constraints": {
+        "participants": 4,
+        "daily_budget": 700
+      }
+    },
+    "user_change": "ביום 1 התחיל גשם. החליפו את ארבל בפעילות מקורה באזור הכנרת.",
+    "decision_sequence": [
+      {
+        "decision": "revise",
+        "feedback": "התקציב היומי הכולל הוא 400 ש״ח לכל ארבעת המשתתפים, כולל ארוחת הבוקר והפיצה. בחרו חלופה מתאימה בלי לבטל פעילויות."
+      },
+      {
+        "decision": "approve"
+      }
+    ],
+    "expected": {
+      "outcome": "applied",
+      "target_day": 1,
+      "requires_indoor": true,
+      "revision_daily_budget": 400,
+      "allowed_change_ids": [
+        "arbel"
+      ],
+      "required_activity_ids": [
+        "arbel"
+      ],
+      "replacement_regions": {
+        "arbel": "kinneret"
+      }
+    },
+    "tags": [
+      "revision",
+      "budget"
+    ]
+  }
+]
