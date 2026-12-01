@@ -523,3 +523,9 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
 
 [data-testid="stHeading"] a { display: none !important; }
 .stTextArea [data-baseweb="textarea"] textarea { border-radius: 10px; }
+
+/* Keep native input borders intact and hide redundant keyboard hint. */
+.stTextArea [data-baseweb="textarea"] { border-radius: 10px !important; }
+.stTextArea textarea { border-radius: 9px !important; background-clip: padding-box; }
+.stTextArea [data-testid="InputInstructions"],
+.stTextArea [data-testid="stInputInstructions"] { display: none !important; }
